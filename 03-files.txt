@@ -1,0 +1,23 @@
+root@linux:~# mkdir -p /tmp/linux_lab_users
+
+[exit status: 0]
+
+root@linux:~# chmod 755 /tmp/linux_lab_users
+
+[exit status: 0]
+
+root@linux:~# touch /tmp/linux_lab_users/private.txt /tmp/linux_lab_users/public.txt
+
+[exit status: 0]
+
+root@linux:~# chown labuser1:labuser1 /tmp/linux_lab_users/*.txt
+
+[exit status: 0]
+
+root@linux:~# ls -la /tmp/linux_lab_users
+total 8
+drwxr-xr-x 2 root     root     4096 Nov 18 19:05 .
+drwxrwxrwt 1 root     root     4096 Nov 18 19:05 ..
+-rw-r--r-- 1 labuser1 labuser1    0 Nov 18 19:05 private.txt
+-rw-r--r-- 1 labuser1 labuser1    0 Nov 18 19:05 public.txt
+[exit status: 0]

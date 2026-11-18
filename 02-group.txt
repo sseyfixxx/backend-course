@@ -1,0 +1,7 @@
+root@linux:~# groupadd labstudents
+
+[exit status: 0]
+
+root@linux:~# getent group labstudents
+labstudents:x:1005:
+[exit status: 0]

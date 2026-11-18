@@ -1,0 +1,11 @@
+root@linux:~# su -s /bin/sh labuser1 -c 'echo private-owner-ok > /tmp/linux_lab_users/private.txt'
+
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser1 -c 'cat /tmp/linux_lab_users/private.txt'
+private-owner-ok
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser1 -c 'echo public-owner-ok > /tmp/linux_lab_users/public.txt'
+
+[exit status: 0]

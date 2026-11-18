@@ -1,0 +1,15 @@
+root@linux:~# su -s /bin/sh labuser2 -c 'cat /tmp/linux_lab_users/private.txt'
+cat: /tmp/linux_lab_users/private.txt: Permission denied
+[exit status: 1]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'echo no-access > /tmp/linux_lab_users/private.txt'
+sh: 1: cannot create /tmp/linux_lab_users/private.txt: Permission denied
+[exit status: 2]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'echo user2-public-ok >> /tmp/linux_lab_users/public.txt'
+
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'tail -n 1 /tmp/linux_lab_users/public.txt'
+user2-public-ok
+[exit status: 0]

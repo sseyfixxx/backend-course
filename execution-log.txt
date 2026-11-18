@@ -1,0 +1,147 @@
+=== 01. Создание трёх пользователей ===
+root@linux:~# useradd -m labuser1
+
+[exit status: 0]
+
+root@linux:~# useradd -m labuser2
+
+[exit status: 0]
+
+root@linux:~# useradd -m labuser3
+
+[exit status: 0]
+
+root@linux:~# getent passwd labuser1 labuser2 labuser3 | cut -d: -f1,3,4,6,7
+labuser1:1001:1002:/home/labuser1:/bin/sh
+labuser2:1002:1003:/home/labuser2:/bin/sh
+labuser3:1003:1004:/home/labuser3:/bin/sh
+[exit status: 0]
+
+
+=== 02. Создание новой группы ===
+root@linux:~# groupadd labstudents
+
+[exit status: 0]
+
+root@linux:~# getent group labstudents
+labstudents:x:1005:
+[exit status: 0]
+
+
+=== 03. Создание двух файлов ===
+root@linux:~# mkdir -p /tmp/linux_lab_users
+
+[exit status: 0]
+
+root@linux:~# chmod 755 /tmp/linux_lab_users
+
+[exit status: 0]
+
+root@linux:~# touch /tmp/linux_lab_users/private.txt /tmp/linux_lab_users/public.txt
+
+[exit status: 0]
+
+root@linux:~# chown labuser1:labuser1 /tmp/linux_lab_users/*.txt
+
+[exit status: 0]
+
+root@linux:~# ls -la /tmp/linux_lab_users
+total 8
+drwxr-xr-x 2 root     root     4096 Nov 18 19:05 .
+drwxrwxrwt 1 root     root     4096 Nov 18 19:05 ..
+-rw-r--r-- 1 labuser1 labuser1    0 Nov 18 19:05 private.txt
+-rw-r--r-- 1 labuser1 labuser1    0 Nov 18 19:05 public.txt
+[exit status: 0]
+
+
+=== 04. Настройка прав доступа ===
+root@linux:~# chmod 600 /tmp/linux_lab_users/private.txt
+
+[exit status: 0]
+
+root@linux:~# chmod 777 /tmp/linux_lab_users/public.txt
+
+[exit status: 0]
+
+root@linux:~# ls -l /tmp/linux_lab_users
+total 0
+-rw------- 1 labuser1 labuser1 0 Nov 18 19:05 private.txt
+-rwxrwxrwx 1 labuser1 labuser1 0 Nov 18 19:05 public.txt
+[exit status: 0]
+
+root@linux:~# stat -c '%n : %a %A : %U:%G' /tmp/linux_lab_users/*.txt
+/tmp/linux_lab_users/private.txt : 600 -rw------- : labuser1:labuser1
+/tmp/linux_lab_users/public.txt : 777 -rwxrwxrwx : labuser1:labuser1
+[exit status: 0]
+
+
+=== 05. Проверка владельца labuser1 ===
+root@linux:~# su -s /bin/sh labuser1 -c 'echo private-owner-ok > /tmp/linux_lab_users/private.txt'
+
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser1 -c 'cat /tmp/linux_lab_users/private.txt'
+private-owner-ok
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser1 -c 'echo public-owner-ok > /tmp/linux_lab_users/public.txt'
+
+[exit status: 0]
+
+
+=== 06. Проверка ограничений labuser2 (expected failure) ===
+root@linux:~# su -s /bin/sh labuser2 -c 'cat /tmp/linux_lab_users/private.txt'
+cat: /tmp/linux_lab_users/private.txt: Permission denied
+[exit status: 1]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'echo no-access > /tmp/linux_lab_users/private.txt'
+sh: 1: cannot create /tmp/linux_lab_users/private.txt: Permission denied
+[exit status: 2]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'echo user2-public-ok >> /tmp/linux_lab_users/public.txt'
+
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser2 -c 'tail -n 1 /tmp/linux_lab_users/public.txt'
+user2-public-ok
+[exit status: 0]
+
+
+=== 07. Проверка labuser3 (expected failure) ===
+root@linux:~# su -s /bin/sh labuser3 -c 'cat /tmp/linux_lab_users/private.txt'
+cat: /tmp/linux_lab_users/private.txt: Permission denied
+[exit status: 1]
+
+root@linux:~# su -s /bin/sh labuser3 -c 'echo user3-public-ok >> /tmp/linux_lab_users/public.txt'
+
+[exit status: 0]
+
+root@linux:~# su -s /bin/sh labuser3 -c 'tail -n 1 /tmp/linux_lab_users/public.txt'
+user3-public-ok
+[exit status: 0]
+
+
+=== 08. Добавление двух пользователей в группу ===
+root@linux:~# usermod -aG labstudents labuser1
+
+[exit status: 0]
+
+root@linux:~# usermod -aG labstudents labuser2
+
+[exit status: 0]
+
+root@linux:~# getent group labstudents
+labstudents:x:1005:labuser1,labuser2
+[exit status: 0]
+
+root@linux:~# id labuser1
+uid=1001(labuser1) gid=1002(labuser1) groups=1002(labuser1),1005(labstudents)
+[exit status: 0]
+
+root@linux:~# id labuser2
+uid=1002(labuser2) gid=1003(labuser2) groups=1003(labuser2),1005(labstudents)
+[exit status: 0]
+
+root@linux:~# id labuser3
+uid=1003(labuser3) gid=1004(labuser3) groups=1004(labuser3)
+[exit status: 0]
