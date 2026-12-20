@@ -1,0 +1,23 @@
+1. Network → reqid=239 PUT https://devtools.qa.studio/tasks/request_method [200]
+2. Network → Status: 201
+3. Network → Payload: {"name":"Test"}
+4. Network → Response: {"qa_studio_student":false}
+5. Network → Set-Cookie: - set-cookie:devtools_session_id=[скрыт]; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=Lax
+6. Network → x-user-id: присутствует
+7. Network → x-request-id: присутствует
+8. Network → Query: section=3
+9. Application → localStorage → name: Sample9
+10. Application → sessionStorage → name: Sample10
+11. Network → cat.png: reqid=172 GET https://cdn.qa.studio/webapps/devtools/cat.png [net::ERR_TIMED_OUT]
+13. Elements → Computed: json
+"rgb(222, 115, 42)"
+14. Elements → Computed: json
+["SuisseIntl, sans-serif","24px"]
+11. Загрузка изображения завершилась тайм-аутом, повторное чтение из кэша не подтверждено.
+12. При ширине 390 px расположение элементов соответствует мобильному макету. 15. Ответ «Есть баг» подтверждён тренажёром. Приложены макет и снимок результата.
+
+Повторная проверка: №10 — после ввода значение по ключу name отсутствует, тренажёр подтвердил ответ. №11 — изображение cat.png успешно загружено, HTTP 200; в записанном событии fromDiskCache=false. №13 — цвет rgb(242, 131, 56). №14 — SuisseIntl, sans-serif, размер 24px. №15 — при обычной отправке wrong-mail форма выводит «Неверный формат электронной почты».
+
+№9. Ключ name прочитан повторно: AmirTest9. Тренажёр подтвердил ответ.
+№11. События сети при обычных обновлениях: [{"memoryCacheRequest":"14348.41"},{"memoryCacheRequest":"14348.42"},{"memoryCacheRequest":"14348.43"},{"memoryCacheRequest":"14348.44"},{"memoryCacheRequest":"14348.45"},{"memoryCacheRequest":"14348.46"},{"memoryCacheRequest":"14348.47"},{"memoryCacheRequest":"14348.48"},{"memoryCacheRequest":"14348.49"},{"memoryCacheRequest":"14348.50"},{"memoryCacheRequest":"14348.51"},{"memoryCacheRequest":"14348.52"},{"memoryCacheRequest":"14348.53"},{"memoryCacheRequest":"14348.54"},{"memoryCacheRequest":"14348.55"},{"memoryCacheRequest":"14348.56"},{"memoryCacheRequest":"14348.57"},{"memoryCacheRequest":"14348.58"},{"memoryCacheRequest":"14348.59"},{"memoryCacheRequest":"14348.60"},{"memoryCacheRequest":"14348.61"},{"memoryCacheRequest":"14348.62"},{"memoryCacheRequest":"14348.63"},{"memoryCacheRequest":"14348.67"},{"memoryCacheRequest":"14348.69"},{"memoryCacheRequest":"14348.71"},{"memoryCacheRequest":"14348.76"},{"memoryCacheRequest":"14348.78"},{"status":200,"cache":false,"url":"https://cdn.qa.studio/webapps/devtools/cat.png"},{"status":200,"cache":false,"url":"https://cdn.qa.studio/webapps/devtools/cat.png"},{"memoryCacheRequest":"14348.80"},{"memoryCacheRequest":"14348.81"},{"memoryCacheRequest":"14348.82"},{"memoryCacheRequest":"14348.83"},{"memoryCacheRequest":"14348.84"},{"memoryCacheRequest":"14348.85"},{"memoryCacheRequest":"14348.86"},{"memoryCacheRequest":"14348.87"},{"memoryCacheRequest":"14348.88"},{"memoryCacheRequest":"14348.89"},{"memoryCacheRequest":"14348.90"},{"memoryCacheRequest":"14348.91"},{"memoryCacheRequest":"14348.92"},{"memoryCacheRequest":"14348.93"},{"memoryCacheRequest":"14348.94"},{"memoryCacheRequest":"14348.95"},{"memoryCacheRequest":"14348.96"},{"memoryCacheRequest":"14348.97"},{"memoryCacheRequest":"14348.98"},{"memoryCacheRequest":"14348.99"},{"memoryCacheRequest":"14348.100"},{"memoryCacheRequest":"14348.101"},{"memoryCacheRequest":"14348.102"},{"memoryCacheRequest":"14348.106"},{"memoryCacheRequest":"14348.108"},{"memoryCacheRequest":"14348.110"},{"memoryCacheRequest":"14348.115"},{"memoryCacheRequest":"14348.117"},{"status":200,"cache":false,"url":"https://cdn.qa.studio/webapps/devtools/cat.png"}]
+
