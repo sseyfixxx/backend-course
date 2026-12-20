@@ -1,0 +1,21 @@
+01. Working directory and user
+/tmp/tmp.0bgk3WAgr0
+root
+02. Shell variables
+Home: /root
+I have $1 in my pocket
+Adam is in grade 5
+03. Substitution: /tmp/tmp.0bgk3WAgr0
+04. Arithmetic: 10, 20
+05. Successful command: It works
+06. Current user exists
+07. User does not exist
+08. /home exists
+09. 6 > 5
+10. Current user matches USER
+11. text > another text
+12. Sorted strings:
+Ali
+ali
+13. Ali precedes ali in C locale
+14. Directory and readable nonempty regular file verified

@@ -1,0 +1,17 @@
+root@linux:~# useradd -m labuser1
+
+[exit status: 0]
+
+root@linux:~# useradd -m labuser2
+
+[exit status: 0]
+
+root@linux:~# useradd -m labuser3
+
+[exit status: 0]
+
+root@linux:~# getent passwd labuser1 labuser2 labuser3 | cut -d: -f1,3,4,6,7
+labuser1:1001:1002:/home/labuser1:/bin/sh
+labuser2:1002:1003:/home/labuser2:/bin/sh
+labuser3:1003:1004:/home/labuser3:/bin/sh
+[exit status: 0]

@@ -1,0 +1,1 @@
+ThinkCentre M720s → Power → After Power Loss. Исходное значение Last State. В списке доступны Last State, Power Off и Power On. После выбора Power On поле в основном меню изменилось на Power On.

@@ -1,0 +1,132 @@
+=== 01 ===
+Скрипт запущен
+Скрипт завершён
+=== 02 ===
+[2026-12-07T18:38:26+0300] [INFO ] Это INFO
+[2026-12-07T18:38:26+0300] [WARN ] Это WARN
+[2026-12-07T18:38:26+0300] [ERROR] Это ERROR
+[2026-12-07T18:38:26+0300] [FATAL] Это FATAL
+результат работы
+=== 03 ===
+[2026-12-07T18:38:26+0300] [INFO] Старт, лог пишется в /tmp/diag-demo/demo-20261207-183826-2978.log
+[2026-12-07T18:38:26+0300] [WARN] Предупреждение
+[2026-12-07T18:38:26+0300] [INFO] Завершение
+Лог-файл: /tmp/diag-demo/demo-20261207-183826-2978.log
+=== 04 ===
+Создан временный каталог: /tmp/demo.1BQtyz
+total 0
+drwx------ 2 root root  80 Dec  7 18:38 .
+drwxrwxrwt 1 root root 260 Dec  7 18:38 ..
+-rw-r--r-- 1 root root   0 Dec  7 18:38 file1
+-rw-r--r-- 1 root root   0 Dec  7 18:38 file2
+Работа завершена
+[cleanup] удаляю /tmp/demo.1BQtyz
+=== 05 ===
+всё хорошо
+Продолжаем работу
+=== 06 ===
+Работаю... (нажмите Ctrl+C или убейте снаружи: kill 2994)
+  тик 1
+Terminated                 sleep 1
+[signal] TERM
+[cleanup] освобождаю ресурсы...
+=== 07 ===
+Загружаю /tmp/tmp.UYBinLAHbf:
+  LOG_LEVEL=DEBUG
+  LOG_DIR=/tmp/my-logs
+  CMD_TIMEOUT=15
+  UNKNOWN_EXAMPLE=ignored # неизвестный ключ
+
+LOG_LEVEL=DEBUG
+LOG_DIR=/tmp/my-logs
+CMD_TIMEOUT=15
+=== 08 ===
+LOG_LEVEL=WARN
+OUT_DIR=/tmp/custom
+Использование: 08.sh [опции]
+
+  -l, --level LEVEL   уровень логирования (DEBUG|INFO|WARN|ERROR)
+  -o, --out DIR       каталог вывода
+  -h, --help          справка
+  -V, --version       версия
+08.sh: line 23: 2: --level требует значение
+=== 09 ===
+Валидация пройдена: LOG_LEVEL=INFO, CMD_TIMEOUT=1, пороги: 80/90
+ОШИБКА: DISK_WARN_PCT (91) должен быть < DISK_CRIT_PCT (90)
+=== 10 ===
+=== Быстрая команда ===
+[DEBUG] RUN: uname :: uname -a
+Linux localhost 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+
+=== Медленная команда (упадёт по таймауту) ===
+[DEBUG] RUN: sleep :: sleep 30
+[WARN]  Команда 'sleep' вернула код 124
+
+Как и ожидалось, команда прервана
+
+=== Несуществующая команда ===
+[DEBUG] RUN: nonexistent :: /no/such/binary
+[WARN]  Команда 'nonexistent' вернула код 127
+timeout: failed to execute process: No such file or directory (os error 2)
+Команда не найдена, продолжили
+=== 11 ===
+Отчёт: /tmp/diag-out/system.txt
+=== hostname ===
+localhost
+
+=== uname ===
+Linux localhost 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+
+=== uptime ===
+ 18:38:30 up 5 min,  0 users,  load average: 0.03, 0.05, 0.01
+
+=== who ===
+
+=== date (UTC) ===
+Mon Dec  7 15:38:30 UTC 2026
+
+=== /etc/os-release ===
+PRETTY_NAME="Ubuntu 26.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04 (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+=== 12 ===
+[INFO]  /: 17% (OK)
+[INFO]  /dev/shm: 0% (OK)
+[ERROR] /lab: 94% (критично, порог 90%)
+=== 13 ===
+[INFO]  OK   http://127.0.0.1:18853/ (HTTP 200)
+=== 14 ===
+Блокировка взята. Работаю 10 секунд...
+  тик 1
+Другой экземпляр уже работает (lock: /tmp/demo-flock.lock)
+  тик 2
+  тик 3
+  тик 4
+  тик 5
+  тик 6
+  тик 7
+  тик 8
+  тик 9
+  тик 10
+Готово
+=== 15 ===
+=== Демонстрация ===
+user=alice password=*** host=example.com
+token=***
+api_key=***
+Authorization: Bearer ***
+нормальная строка без секретов
+=== 16 ===
+[2026-12-07T18:38:40+0300] [INFO] (main) Старт 16.sh v1.0.0 PID=3076
+Отчёт: /tmp/diag-final-out.tar.gz
+Лог:   /tmp/diag-final-logs/diag-20261207-183840-3076.log

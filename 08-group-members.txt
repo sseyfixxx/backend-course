@@ -1,0 +1,23 @@
+root@linux:~# usermod -aG labstudents labuser1
+
+[exit status: 0]
+
+root@linux:~# usermod -aG labstudents labuser2
+
+[exit status: 0]
+
+root@linux:~# getent group labstudents
+labstudents:x:1005:labuser1,labuser2
+[exit status: 0]
+
+root@linux:~# id labuser1
+uid=1001(labuser1) gid=1002(labuser1) groups=1002(labuser1),1005(labstudents)
+[exit status: 0]
+
+root@linux:~# id labuser2
+uid=1002(labuser2) gid=1003(labuser2) groups=1003(labuser2),1005(labstudents)
+[exit status: 0]
+
+root@linux:~# id labuser3
+uid=1003(labuser3) gid=1004(labuser3) groups=1004(labuser3)
+[exit status: 0]

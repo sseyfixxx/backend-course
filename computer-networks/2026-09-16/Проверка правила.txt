@@ -1,0 +1,8 @@
+Get-NetFirewallRule -PolicyStore ActiveStore -Name Academy-Block-CiscoPacketTracer-Out
+DisplayName : Cisco Packet Tracer - Block Outbound
+Enabled     : True
+Direction   : Outbound
+Action      : Block
+Profile     : Any
+Get-NetFirewallApplicationFilter
+Program : C:\Users\mainf\AppData\Local\Programs\Cisco Packet Tracer 8.2\bin\PacketTracer.exe

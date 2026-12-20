@@ -1,0 +1,18 @@
+C++20, семь программ и отдельное письменное задание.
+01 | 1 8 → 40
+01 | 2 1.5 → 30
+01 | 3 8 7 → 47
+02 | 1 5 → 20
+02 | 2 5 7 → 35
+03 | 5 1 2 9 2 1 → Fridge: 1 / Sofa: 2 / Unknown / Sofa: 4 / Fridge: 2
+05 | 4 → Launch
+05 | 3 → Unknown delivery
+05 | x → Input error
+06 | 4 2 9 1 3 → Grumpy / Unknown / Happy / Calm / Final: Calm
+07 | 0 → Invalid order
+07 | 40 → Total: 285
+07 | 1 → Total: 12
+08 | 2 3 → State: Sleep
+08 | 1 3 → Action: Snack
+08 | 1 2 → Unknown code
+08 | 4 3 → Unknown mode

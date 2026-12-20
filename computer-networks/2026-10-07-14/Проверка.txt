@@ -1,0 +1,3 @@
+UDP api.lab.school.test. → 0 192.0.2.10
+TCP v2.api.lab.school.test. → 0 192.0.2.11
+UDP missing.school.test. → 3
