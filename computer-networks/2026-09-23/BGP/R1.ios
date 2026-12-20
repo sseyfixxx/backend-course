@@ -1,0 +1,26 @@
+enable
+configure terminal
+hostname R1
+interface Fa0/0
+ description R3
+ ip address 10.1.0.1 255.255.255.252
+ no shutdown
+ exit
+interface Fa0/1
+ description R2
+ ip address 10.3.0.1 255.255.255.252
+ no shutdown
+ exit
+interface Eth0/0/0
+ description LAN10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+router bgp 65001
+ neighbor 10.1.0.2 remote-as 65003
+ network 10.1.0.0 mask 255.255.255.252
+ neighbor 10.3.0.2 remote-as 65002
+ network 10.3.0.0 mask 255.255.255.252
+ network 192.168.10.0 mask 255.255.255.0
+end
+write memory

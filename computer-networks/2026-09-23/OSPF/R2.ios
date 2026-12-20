@@ -1,0 +1,36 @@
+enable
+configure terminal
+hostname R2
+interface Fa0/0
+ description R1
+ ip address 10.3.0.2 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+ exit
+interface Fa0/1
+ description R3
+ ip address 10.2.0.2 255.255.255.252
+ ip ospf cost 1
+ no shutdown
+ exit
+interface Eth0/0/0
+ description LAN20
+ ip address 192.168.20.1 255.255.255.0
+ ip ospf cost 1
+ no shutdown
+ exit
+interface Eth0/1/0
+ description LAN50
+ ip address 192.168.50.1 255.255.255.0
+ ip ospf cost 10
+ no shutdown
+ exit
+router ospf 1
+ network 10.3.0.0 0.0.0.3 area 1
+ network 10.2.0.0 0.0.0.3 area 1
+ network 192.168.20.0 0.0.0.255 area 1
+ passive-interface Eth0/0/0
+ network 192.168.50.0 0.0.0.255 area 1
+ passive-interface Eth0/1/0
+end
+write memory
