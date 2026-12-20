@@ -1,0 +1,18 @@
+$ head -n 4 /proc/iomem
+00000000-00000fff : Reserved
+00001000-0009ffff : System RAM
+000e0000-000e0fff : Reserved
+000f0000-000fffff : System ROM
+$ head -n 4 /proc/meminfo
+MemTotal:       15910556 kB
+MemFree:        12830044 kB
+MemAvailable:   13811152 kB
+Buffers:           56288 kB
+$ pgrep -x bash (first three)
+['396', '2564', '2580']
+$ /proc/2873/maps — mapping containing the test buffer
+738804a8f000-738804b8f000 rw-p 00000000 00:00 0 
+$ read 14 bytes from /proc/2873/mem at 0x738804ae95c0: b'LAB_BUFFER_ONE'
+$ /proc/2874/maps — mapping containing the test buffer
+738804a8f000-738804b8f000 rw-p 00000000 00:00 0 
+$ read 14 bytes from /proc/2874/mem at 0x738804ae95c0: b'LAB_BUFFER_TWO'
